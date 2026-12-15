@@ -68,7 +68,7 @@ class Model:
             if vicino not in parziale and correlazione > soglia:
                 parziale.append(vicino)
                 self._ricorsione(parziale, peso + correlazione, soglia)
-                    parziale.pop()
+                parziale.pop()
 
 
 
