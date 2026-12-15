@@ -1,3 +1,5 @@
+import copy
+
 import networkx as nx
 
 from database.DAO import DAO
@@ -51,3 +53,23 @@ class Model:
                  Se non si può percorrere alcun arco, ([gene_sorgente], 0).
         """
         # TODO
+        self._migliore = []
+        self._peso_max = -1
+        self._ricorsione([gene_sorgente], 0, soglia)
+        return (self._migliore, self._peso_max)
+
+    def _ricorsione(self, parziale, peso, soglia):
+        if peso > self._peso_max:
+            self._migliore = copy.deepcopy(parziale)
+            self._peso_max = peso
+        ultimo = parziale[-1]
+        for vicino in self._grafo.neighbors(ultimo):
+            correlazione = self._grafo[ultimo][vicino]["correlazione"]
+            if vicino not in parziale and correlazione > soglia:
+                parziale.append(vicino)
+                self._ricorsione(parziale, peso + correlazione, soglia)
+                    parziale.pop()
+
+
+
+
